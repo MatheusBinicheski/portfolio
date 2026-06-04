@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ identity.preferred_name }} — Resume</title>
+<style>
+  /* ATS-safe: single column, standard fonts, no icons, no columns, no images */
+  @page { size: Letter; margin: 0.5in 0.55in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Arial", "Helvetica", "Liberation Sans", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.32;
+    color: #111;
+  }
+  h1 { font-size: 19pt; margin: 0 0 2pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8pt;
+    border-bottom: 1px solid #111;
+    padding-bottom: 2pt;
+    margin: 14pt 0 6pt 0;
+  }
+  .headline { font-size: 11pt; color: #222; margin-bottom: 4pt; }
+  .contact { font-size: 10pt; color: #222; margin-bottom: 4pt; }
+  .contact span { white-space: nowrap; }
+  .contact span + span::before { content: " | "; color: #888; }
+  p, ul { margin: 0 0 6pt 0; padding: 0; }
+  ul { padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .role-block { margin-bottom: 10pt; page-break-inside: avoid; }
+  .role-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1pt;
+  }
+  .role-title { font-weight: bold; font-size: 10.7pt; }
+  .role-company { font-weight: bold; }
+  .role-meta { font-size: 9.8pt; color: #333; }
+  .role-summary { font-size: 10.3pt; margin-bottom: 3pt; color: #222; }
+  .stack-line { font-size: 9.8pt; color: #333; margin-top: 2pt; }
+  .skills-grid { font-size: 10.3pt; }
+  .skills-grid .row { margin-bottom: 2pt; }
+  .skills-grid .label { font-weight: bold; }
+  .edu-block { margin-bottom: 4pt; }
+  .auth-line { font-size: 10pt; color: #222; margin-top: 4pt; font-style: italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>{{ identity.preferred_name }}</h1>
+  <div class="headline">{{ headline }}</div>
+  <div class="contact">
+    <span>{{ identity.location_for_resume }}</span>
+    <span>{{ identity.email_primary }}</span>
+    {% if identity.phone and "__FILL__" not in identity.phone %}<span>{{ identity.phone }}</span>{% endif %}
+    <span>{{ identity.linkedin_url }}</span>
+    {% if identity.github_url and "__FILL__" not in identity.github_url %}<span>{{ identity.github_url }}</span>{% endif %}
+    {% if identity.gitlab_url and "__FILL__" not in identity.gitlab_url %}<span>{{ identity.gitlab_url }}</span>{% endif %}
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>{{ summary }}</p>
+  <p class="auth-line">{{ identity.work_authorization }}</p>
+</section>
+
+<section>
+  <h2>Core Skills</h2>
+  <div class="skills-grid">
+    {% for row in skills_rows %}
+    <div class="row"><span class="label">{{ row.label }}:</span> {{ row.items_list | join(", ") }}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Selected Achievements</h2>
+  <ul>
+    {% for ach in achievements %}
+    <li><strong>{{ ach.title }}</strong> — {{ ach.context }}. {{ ach.what }} <em>({{ ach.metric }})</em></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+  {% for job in experience %}
+  <div class="role-block">
+    <div class="role-head">
+      <div>
+        <span class="role-company">{{ job.company }}</span> — <span class="role-title">{{ job.role }}</span>
+      </div>
+      <div class="role-meta">
+        {{ job.start_human }} – {{ job.end_human }}{% if job.parallel %} (parallel){% endif %}
+        &nbsp;·&nbsp; {{ job.location }}
+      </div>
+    </div>
+    {% if job.summary %}<div class="role-summary">{{ job.summary }}</div>{% endif %}
+    <ul>
+      {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+    {% if job.stack %}<div class="stack-line"><strong>Stack:</strong> {{ job.stack | join(", ") }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Education</h2>
+  {% for ed in education %}
+  <div class="edu-block">
+    <strong>{{ ed.school }}</strong> — {{ ed.degree }} <span class="role-meta">({{ ed.start }} – {{ ed.end }})</span>
+  </div>
+  {% endfor %}
+</section>
+
+{% if certifications %}
+<section>
+  <h2>Certifications</h2>
+  <ul>
+    {% for c in certifications %}<li>{{ c.name }} — {{ c.issuer }}{% if c.year and "__FILL__" not in (c.year|string) %} ({{ c.year }}){% endif %}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Languages</h2>
+  <p>{% for l in languages %}{{ l.name }} ({{ l.level }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+
+</body>
+</html>

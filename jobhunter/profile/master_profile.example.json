@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "version": 1,
+    "notes": "Example schema. Copy to master_profile.json and fill with your data."
+  },
+  "identity": {
+    "full_name": "Jane Doe",
+    "preferred_name": "Jane Doe",
+    "headline_default": "Senior Software Engineer | Node.js & PostgreSQL",
+    "location_for_resume": "Remote (UTC-3, full US Eastern overlap)",
+    "phone": "+00 00 00000-0000",
+    "email_primary": "jane@example.com",
+    "linkedin_url": "https://www.linkedin.com/in/jane-doe",
+    "github_url": "https://github.com/jane-doe",
+    "gitlab_url": "",
+    "portfolio_url": "",
+    "work_authorization": "Citizen of <country>. Available for B2B Contractor / EOR remote / Global Talent Stream. Not requesting US/Canada visa sponsorship for relocation.",
+    "timezone": "America/Sao_Paulo (UTC-3)"
+  },
+  "summary_variants": {
+    "swe_senior": "Senior Software Engineer with N+ years building scalable backend systems...",
+    "sre_voip": "Infrastructure & DevOps Engineer with N+ years across Linux, virtualization, VoIP...",
+    "engineering_manager": "Senior Software Engineer turned hands-on tech lead with N+ years..."
+  },
+  "key_achievements": [
+    {
+      "title": "Quantified outcome — e.g. $X cost reduction or Yx perf gain",
+      "context": "Company / Client",
+      "what": "One-sentence description of what you did.",
+      "metric": "$X/year or Yx faster or N% reduction",
+      "stack": ["Stack item 1", "Stack item 2"]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Some Company",
+      "role": "Senior Software Engineer",
+      "location": "Remote",
+      "start": "2021-01",
+      "end": null,
+      "current": true,
+      "summary": "One-sentence summary of the role.",
+      "bullets": [
+        "Achievement-oriented bullet with a metric.",
+        "Another bullet showing scope and impact.",
+        "Third bullet covering a different dimension (mentorship, architecture, etc)."
+      ],
+      "stack": ["Node.js", "TypeScript", "PostgreSQL"]
+    }
+  ],
+  "education": [
+    {
+      "school": "University",
+      "degree": "B.Sc. in Computer Science",
+      "start": "2013",
+      "end": "2017"
+    }
+  ],
+  "certifications": [
+    { "name": "Example Cert", "issuer": "Issuer", "year": "2020" }
+  ],
+  "languages": [
+    { "name": "English", "level": "Fluent" }
+  ],
+  "skills": {
+    "languages": ["JavaScript", "TypeScript", "Python"],
+    "frontend": ["React", "Next.js"],
+    "backend": ["Express.js", "FastAPI"],
+    "databases": ["PostgreSQL", "MySQL"],
+    "cloud_devops": ["Docker", "AWS", "CI/CD"],
+    "virtualization": [],
+    "networking": [],
+    "voip_telecom": [],
+    "identity_security": [],
+    "ai_automation": [],
+    "methodologies": ["Agile", "Code Review"]
+  },
+  "target_roles": [
+    { "title": "Senior Backend Engineer", "priority": 1 }
+  ],
+  "compensation": {
+    "fulltime_minimum_usd_month": 5000,
+    "currency": "USD",
+    "billing_model": "B2B preferred; EOR acceptable"
+  }
+}

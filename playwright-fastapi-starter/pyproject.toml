@@ -1,0 +1,11 @@
+[project]
+name = "playwright-fastapi-starter"
+version = "0.1.0"
+description = "FastAPI front-door + Playwright worker, with bounded concurrency."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "playwright>=1.45",
+  "pydantic>=2.6",
+  "uvicorn>=0.29",
+]
