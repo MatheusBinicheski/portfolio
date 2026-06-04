@@ -4,7 +4,7 @@ Senior software engineer with 10+ years across backend systems, full-stack web a
 
 I'm based in Brasília, Brazil (UTC−3) and currently open to remote contractor / EOR roles with US, Canada and EU teams.
 
-- LinkedIn → [linkedin.com/in/matheusbinicheski-81354ba8](https://www.linkedin.com/in/matheusbinicheski-81354ba8)
+- LinkedIn → [linkedin.com/in/matheus-binicheski-81354ba8](https://www.linkedin.com/in/matheus-binicheski-81354ba8)
 - Email → binimasteritguy@gmail.com
 
 ---
